@@ -1,6 +1,6 @@
 # Controls
 
-## Gesture `alyxlib/controls/gesture.lua`
+## gesture.lua
 
 **Provides a system for tracking simple hand poses and gestures.**
 
@@ -39,7 +39,7 @@ if g.index > 0.5 then
 end
 ```
 
-## Haptics `alyxlib/controls/haptics.lua`
+## haptics.lua
 
 **Haptic sequences allow for more complex vibrations than the one-shot pulses that the base API provides.**
 
@@ -55,7 +55,7 @@ After creating the sequence we can fire it at any point. If the sequence is fire
 hapticSeq:Fire()
 ```
 
-## Input `alyxlib/controls/input.lua`
+## input.lua
 
 **Simplifies the tracking of button presses/releases. This system will automatically start when the player spawns unless told not to before the player spawns.**
 
@@ -112,7 +112,7 @@ if Player.PrimaryHand:ButtonTime(3) >= 5 then end
 
 # Data
 
-## Color `alyxlib/data/color.lua`
+## color.lua
 
 ```lua
 -- Create a red color
@@ -126,7 +126,7 @@ local green = Color(nil, 255)
 green:SetHSL(nil, nil, green.lightness * 0.5)
 ```
 
-## Inventory `alyxlib/data/inventory.lua`
+## inventory.lua
 
 **An inventory is a table where each key has an integer value assigned to it. When a value hits 0 the key is removed from the table.**
     
@@ -173,7 +173,7 @@ inv = Storage:LoadInventory('inv')
 
 Inventories are also natively saved using `Storage.Save()` or if encountered in a table being saved.
 
-## Queue `alyxlib/data/queue.lua`
+## queue.lua
 
 **Adds queue behaviour for tables with #queue.items being the front of the queue.**
 
@@ -214,7 +214,7 @@ queue = Storage:LoadQueue('queue')
 
 Queues are also natively saved using `Storage.Save()` or if encountered in a table being saved.
 
-## Stack `alyxlib/data/stack.lua`
+## stack.lua
 
 **Adds stack behaviour for tables with index 1 as the top of the stack.**
 
@@ -258,32 +258,32 @@ Stacks are also natively saved using `Storage.Save()` or if encountered in a tab
 ***
 # Debug
 
-## Common
+## common.lua
 
 **Debug utility functions.**
 
-## Controller
+## controller.lua
 
 **Allows quick debugging of VR controllers.**
 
-## NoVR
+## novr.lua
 
 ***
 # Extensions
 
-# Entities
+## entities.lua
 
 **Extensions for the `Entities` class.**
 
-## Entity
+## entity.lua
 
 **Provides base entity extension methods.**
 
-## NPC
+## npc.lua
 
 Extension for NPC entities. Some functions are specific to only one entity class such as `npc_combine_s`, check the individual function descriptions.
 
-## QAngle
+## qangle.lua
 
 Provides QAngle class extension methods.
 
