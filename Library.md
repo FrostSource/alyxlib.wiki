@@ -308,7 +308,66 @@ stack = Storage:LoadStack('stack')
 
 ## common.lua
 
-**Debug utility functions.**
+**Common debug utility functions to make testing easier**
+
+```lua
+-- Print a list of entities and any properties desired, including their parent relationships
+Debug.PrintEntityList(Entities:FindAllByClassname("prop_physics"))
+
+-- Or provide your own search properties to display
+Debug.PrintEntityList(
+    Entities:FindAllByClassname("prop_physics"),
+    -- The each property must be a variable or function which takes no arguments and returns a value
+    { "GetClassname", "GetEntityIndex", "GetOrigin" }
+)
+
+-- A comprehensive table printer listing keys, values and types, including nested tables
+Debug.PrintTable(_G)
+
+-- You can also print any meta tables discovered and ignore tables you don't want to see
+Debug.PrintTable(
+    thisEntity, -- Table to print
+    nil, -- No set prefix
+    {complexMetaTable}, -- Ignore this list of tables
+    true -- Print metatables
+)
+
+-- Neatly print the first level of a table only
+Debug.PrintTableShallow(_G)
+
+-- Print an ordered list with a number before each value
+Debug.PrintList({1, 2, 3, 4})
+
+-- Draw a line to an entity in-game to help locate it during testing for 10 seconds
+Debug.ShowEntity(thisEntity, 10)
+
+-- Print all criteria for an entity. Short-hand for using GatherCriteria and a for-loop
+Debug.PrintEntityCriteria(thisEntity)
+-- Print all base criteria for an entity, that is criteria which was not added by storage.lua
+Debug.PrintEntityBaseCriteria(thisEntity)
+
+-- Print a visual graph of key/value pairs
+Debug.PrintGraph(6, 0, 1, {
+    val1 = RandomFloat(0, 1),
+    val2 = RandomFloat(0, 1),
+    val3 = RandomFloat(0, 1)
+})
+
+--- Example output:
+---    1^ []        
+---     | []    []  
+---     | [] [] []  
+---     | [] [] []  
+---     | [] [] []  
+---    0 ---------->
+---       v  v  v   
+---       a  a  a   
+---       l  l  l   
+---       3  1  2   
+---    val3 = 0.96067351102829
+---    val1 = 0.5374761223793
+---    val2 = 0.7315416932106
+```
 
 ## controller.lua
 
