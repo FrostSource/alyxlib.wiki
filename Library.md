@@ -4,8 +4,6 @@
 
 **Provides a system for tracking simple hand poses and gestures.**
 
-### Usage
-
 Gestures are added with a unique name and a [0-1] curl range for each finger, or nil if the finger shouldn't be taken into consideration.
 
 ```lua
@@ -45,8 +43,6 @@ end
 
 **Haptic sequences allow for more complex vibrations than the one-shot pulses that the base API provides.**
 
-### Usage
-
 A HapticSequence is created with a total duration, vibration strength, and pulse interval. The following sequence lasts for 1 second and vibrates at half strength every 10th of a second. This will pulse 10 times in total.
 
 ```lua
@@ -62,8 +58,6 @@ hapticSeq:Fire()
 ## input.lua
 
 **Simplifies the tracking of button presses/releases**
-
-### Usage
 
 By default the input system is turned off to minimize the amount of processing done for addons which don't use it.
 If your script is a `mod/init` script you can simply start the system by setting its `AutoStart` property before the player spawns.
@@ -153,8 +147,6 @@ if Player.PrimaryHand:ButtonTime(3) >= 5 then end
 
 **This class registers with `Storage` for easy saving/loading**
 
-### Usage
-
 ```lua
 -- Create a red color with full alpha
 local red = Color(255, 0, 0, 255)
@@ -191,8 +183,6 @@ end
 **An inventory is a table where each key has an integer value assigned to it. When a value hits 0 the key is removed from the table.**
 
 **This class registers with `Storage` for easy saving/loading**
-
-### Usage
 
 ```lua
 -- The inventory table may use any type that Lua allows as a key, including other tables, but the value part MUST be a number type
@@ -237,8 +227,6 @@ inv = Storage:LoadInventory('inv')
 
 **This class registers with `Storage` for easy saving/loading**
 
-### Usage
-
 ```lua
 -- Create a queue with 3 initial values.
 -- 3 is the front of the queue.
@@ -279,8 +267,6 @@ queue = Storage:LoadQueue('queue')
 **A stack is a data structure where elements are added to the top and removed from the top, with the most recently added item being the first to be removed.**
 
 **This class registers with `Storage` for easy saving/loading**
-
-### Usage
 
 ```lua
 -- Create a stack with 3 initial values.
