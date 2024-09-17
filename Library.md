@@ -4,13 +4,15 @@
 
 **Provides a system for tracking simple hand poses and gestures.**
 
+### Usage
+
 Gestures are added with a unique name and a [0-1] curl range for each finger, or nil if the finger shouldn't be taken into consideration.
 
 ```lua
 Gesture:AddGesture("AllFingersNoThumb", 1, 1, 1, 1, 0)
 ```
 
-Built-in gestures can be removed to lower a small amount of processing cost, however this might produce undesirable results for other mods using the same gesture script if you plan to use a system like Scalable Init.
+Gestures can be removed, including built-in gestures, can be removed to lower a small amount of processing cost, however this might produce undesirable results for other mods using the same gesture script if you plan to use a system like Scalable Init.
 
 ```lua
 Gesture:RemoveGestures({"OpenHand", "ClosedFist"})
@@ -43,7 +45,9 @@ end
 
 **Haptic sequences allow for more complex vibrations than the one-shot pulses that the base API provides.**
 
-A HapticSequence is created with a total duration, vibration strength, and pulse interval. The following sequence lasts for 1 second and vibrates every 10th of a second at half strength. This theoretically pulses 10 times in total.
+### Usage
+
+A HapticSequence is created with a total duration, vibration strength, and pulse interval. The following sequence lasts for 1 second and vibrates at half strength every 10th of a second. This will pulse 10 times in total.
 
 ```lua
 local hapticSeq = HapticSequence(1, 0.5, 0.1)
@@ -57,48 +61,79 @@ hapticSeq:Fire()
 
 ## input.lua
 
-**Simplifies the tracking of button presses/releases. This system will automatically start when the player spawns unless told not to before the player spawns.**
+**Simplifies the tracking of button presses/releases**
+
+### Usage
+
+By default the input system is turned off to minimize the amount of processing done for addons which don't use it.
+If your script is a `mod/init` script you can simply start the system by setting its `AutoStart` property before the player spawns.
 
 ```lua
 Input.AutoStart = false
 ```
 
-If not using `vscripts/alyxlib/core.lua`, load this file at game start using the following line:
+You can also start and stop the system at any point.
+
 ```lua
-require "alyxlib.controls.input"
+-- If you don't provide a thinking entity (as below) the player MUST exist when calling Start
+Input:Start()
+
+-- All tracking will stop immediately, but registered listeners will still exist when you start the system again
+Input:Stop()
 ```
 
-The system can be told to track all buttons or individual buttons for those who are performant conscious:
+The system will only listen to the digital actions you tell it to track, which can be done in a variety of ways.
+You may track/untrack actions at any point but it must be done *at least* before you listen to or test the action.
 
 ```lua
+-- Track a single button
+Input:TrackButton(DIGITAL_INPUT_FIRE)
+
+-- Track multiple buttons at once by passing a table list
+Input:TrackButtons({DIGITAL_INPUT_FIRE, DIGITAL_INPUT_ARM_GRENADE})
+
+-- All buttons can be tracked, but this can come with a performance cost in complex addons
 Input:TrackAllButtons()
-Input:TrackButtons({7, 17})
+
+-- The inverse for untracking
+Input:StopTrackingButton(DIGITAL_INPUT_FIRE)
+Input:StopTrackingButtons({DIGITAL_INPUT_FIRE, DIGITAL_INPUT_ARM_GRENADE})
+Input:StopTrackingAllButtons()
 ```
 
-Common usage is to register a callback function which will fire whenever the passed conditions are met. `press`/`release` can be individually registered, followed by which hand to check (or -1 for both), the digital button to check, number of presses (if `press` kind), and the function to call.
+Common usage is to register a callback function which will fire whenever the conditions are met.
 
 ```lua
-Input:RegisterCallback("press", 1, 7, 1, function(data)
-    ---@cast data INPUT_PRESS_CALLBACK
+---Print a message every time the primary hand presses the grenade arm button 3 times in a row
+---@param params INPUT_PRESS_CALLBACK
+Input:ListenToButton("press", INPUT_HAND_PRIMARY, DIGITAL_INPUT_ARM_GRENADE, 3, function(params)
     print(("Button %s pressed at %.2f on %s"):format(
-        Input:GetButtonDescription(data.button),
-        data.press_time,
-        Input:GetHandName(data.hand)
+        Input:GetButtonDescription(params.button),
+        params.press_time,
+        Input:GetHandName(params.hand)
     ))
 end)
-```
 
-```lua
-Input:RegisterCallback("release", -1, 17, nil, function(data)
-    ---@cast data INPUT_RELEASE_CALLBACK
-    if data.held_time >= 5 then
+---Print a message whenever a fire trigger has been released after being held for at least 1 second
+---@param params INPUT_RELEASE_CALLBACK
+Input:ListenToButton("release", INPUT_HAND_BOTH, DIGITAL_INPUT_FIRE, nil, function(params)
+    if params.held_time >= 1 then
         print(("Button %s charged for %d seconds on %s"):format(
-            Input:GetButtonDescription(data.button),
-            data.held_time, 
-            Input:GetHandName(data.hand)
+            Input:GetButtonDescription(params.button),
+            params.held_time, 
+            Input:GetHandName(params.hand)
         ))
     end
 end)
+
+-- You can also give any context value which will be sent as the first argument to the callback function
+
+---@param params INPUT_PRESS_CALLBACK
+function thisEntity:Callback(self, params)
+    print(self:GetName() .. " pressed button " .. Input:GetButtonDescription(params.button))
+end
+
+Input:ListenToButton("press", INPUT_HAND_BOTH, DIGITAL_INPUT_ARM_GRENADE, 1, thisEntity.Callback, thisEntity)
 ```
 
 Other general use functions exist for checking presses and are extended to the hand class for ease of use:
@@ -286,4 +321,8 @@ Extension for NPC entities. Some functions are specific to only one entity class
 ## qangle.lua
 
 Provides QAngle class extension methods.
+
+## string.lua
+
+## template.lua
 
