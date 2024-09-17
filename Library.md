@@ -276,44 +276,46 @@ queue = Storage:LoadQueue('queue')
 
 ## stack.lua
 
-**Adds stack behaviour for tables with index 1 as the top of the stack.**
+**A stack is a data structure where elements are added to the top and removed from the top, with the most recently added item being the first to be removed.**
+
+**This class registers with `Storage` for easy saving/loading**
+
+### Usage
 
 ```lua
 -- Create a stack with 3 initial values.
 -- 1 is the top of the stack.
 local stack = Stack(1, 2, 3)
 
--- Prints "1"
-print(stack:Pop())
+-- Pop the top value off the stack and return it
+print(stack:Pop()) -- Prints "1"
 
--- Pop multiple values
-local a,b = stack:Pop(2)
+-- Pop multiple values and return them
+local a, b = stack:Pop(2)
 
--- Prints "2   3"
-print(a,b)
+print(a, b) -- Prints "2   3"
 
--- Push any values
-stack:Push('a','b','c')
+-- Push any values onto the stack in the order given
+stack:Push('a', 'b', 'c') -- Stack is now has 'a' at the top and 'c' at the bottom
 
--- To loop over the items, reference stack.items directly:
+-- To loop over the items you can reference the `items` property directly
 for index, value in ipairs(stack.items) do
     print(index, value)
 end
 
--- Or use the `pairs` helper function:
+-- Or use the `pairs` helper function
 for index, value in stack:pairs() do
     print(index, value)
 end
 ```
 
-This class supports `storage` with `Storage.SaveStack()`:
+This class supports `storage` with `Storage.SaveStack`.
+Stacks are also natively saved using `Storage.Save` or if encountered in a table being saved.
 
 ```lua
 Storage:SaveStack('stack', stack)
 stack = Storage:LoadStack('stack')
 ```
-
-Stacks are also natively saved using `Storage.Save()` or if encountered in a table being saved.
 
 ***
 # Debug
