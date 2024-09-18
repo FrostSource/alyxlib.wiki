@@ -10,9 +10,9 @@ Prints all entities in the map, along with any supplied property patterns.
 
 A property pattern is the name or name-part that the command will search for on each entity to get its value. The property must be a variable or function which takes no arguments and returns a value.
 
-'SetOrigin' is invalid because it takes an argument and does not return a value.
-'GetContext' is invalid because it takes an argument.
-'GetOrigin' is **valid** because it takes no arguments and returns a printable value.
+* 'SetOrigin' is invalid because it takes an argument and does not return a value.
+* 'GetContext' is invalid because it takes an argument.
+* 'GetOrigin' is **valid** because it takes no arguments and returns a printable value.
 
 A name-part is a segment of the name that the command will search for, if you don't know the full name or just want to reduce typing.
 
