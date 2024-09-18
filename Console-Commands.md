@@ -111,4 +111,58 @@ Heals the player by the amount given, as an inverse function for `hurtme`.
 
 Syntax: `ent_find_by_address "table"/address [":"] [address]`
 
-Finds an entity by its "table address" which is the value shown when turning it
+Finds an entity by its "table address" which is the value shown when turning the entity table into a string.
+
+When printing an entity you will see a value similar to: `table: 0x00237bd8` which is the hexadecimal address of the table in memory. Sometimes you only have this entity address but know nothing about else the entity like its name, for example you might come across the entity in a print-out with `Debug.PrintTable`. Using `ent_find_by_address` you can use the address to discover information about the entity and do further testing.
+
+Table addresses will change every time they are created so they will be different each time a map starts even if the entity associated with it is the same.
+
+Example output:
+```
+Info for table: 0x00237bd8
+	Classname player
+	Name 
+	Parent
+	Model 
+```
+
+Example usage:
+```
+ent_find_by_address table: 0x00237bd8
+ent_find_by_address 0x00237bd8
+```
+
+## code
+
+Syntax: `code code_string`
+
+Executes arbitrary code in the global scope `_G`.
+
+Double quotes `"` should be replaced with single quotes `'` when using strings. Double quotes are used to group parameters with spaces into a single parameter in the console.
+
+If you get a parameter overflow message in the console with this command try wrapping the entire code in double quotes, see last example in "Example usage".
+
+Example usage:
+```
+code print('Hello world!')
+code Debug.PrintTable(Player)
+code local e = Entities:FindByName(nil, 'myent') e:Kill()
+code "local e=SpawnEntityFromTableSynchronous('item_hlvr_grenade_frag',{origin=Player:GetOrigin()}) e:EntFire('ArmGrenade')"
+```
+
+## ent_code
+
+Syntax: `ent_code pattern code_string`
+
+Executes arbitrary code in a specific entity's private script scope.
+
+Double quotes `"` should be replaced with single quotes `'` when using strings. Double quotes are used to group parameters with spaces into a single parameter in the console.
+
+If you get a parameter overflow message in the console with this command try wrapping the entire code in double quotes, see last example in "Example usage".
+
+Example usage:
+```
+code logic_ print(thisEntity:GetName())
+code player Debug.PrintTable(thisEntity)
+code !player "local e=SpawnEntityFromTableSynchronous('item_hlvr_grenade_frag',{origin=Player:GetOrigin()}) e:EntFire('ArmGrenade')"
+```
