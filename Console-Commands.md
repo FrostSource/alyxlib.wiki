@@ -173,6 +173,21 @@ code player Debug.PrintTable(thisEntity)
 code !player "local e=SpawnEntityFromTableSynchronous('item_hlvr_grenade_frag',{origin=Player:GetOrigin()}) e:EntFire('ArmGrenade')"
 ```
 
+## novr_player_use_vr_speed
+
+Syntax: `novr_player_use_vr_speed on_off`
+
+**ONLY AVAILABLE WHEN VR IS DISABLED**
+
+Attempts to replicate the default VR movement speed onto the novr player. Currently this can cause crouching to be too slow.
+
+Example usage:
+```
+novr_player_use_vr_speed 1
+novr_player_use_vr_speed 0
+novr_player_use_vr_speed
+```
+
 ## alyxlib_start_print_controller_button_presses
 
 Syntax: `alyxlib_start_print_controller_button_presses`
@@ -199,17 +214,73 @@ Syntax: `alyxlib_stop_print_controller_analog_positions`
 
 Stops the console from printing analog input values after `alyxlib_start_print_controller_analog_positions` has been activated.
 
-## novr_player_use_vr_speed
+## alyxlib_print_hand_attachments
 
-Syntax: `novr_player_use_vr_speed on_off`
+Syntax: `alyxlib_print_hand_attachments [hand]`
 
-**ONLY AVAILABLE WHEN VR IS DISABLED**
+Prints all attachments for the given hand in the order they're found. Due to the way this works by removing and re-adding, the order may change after this command is activated.
 
-Attempts to replicate the default VR movement speed onto the novr player. Currently this can cause crouching to be too slow.
+If no hand is given, the primary hand is used as default.
+
+Possible inputs for `hand` parameter:
+* right - Right hand
+* left - Left hand
+* primary - Primary Hand
+* secondary - Secondary/Off hand
+* 0 - Left hand
+* 1 - Right hand
 
 Example usage:
 ```
-novr_player_use_vr_speed 1
-novr_player_use_vr_speed 0
-novr_player_use_vr_speed
+alyxlib_print_hand_attachments left
+alyxlib_print_hand_attachments 1
+alyxlib_print_hand_attachments
+```
+
+## alyxlib_set_hand_attachment
+
+Syntax: `alyxlib_set_hand_attachment classname [hand]`
+
+Sets the top-level hand attachment to the first entity found with the given class name. This entity must already be attached to the hand.
+
+If no hand is given, the primary hand is used as default.
+
+**This might cause crashes when moving certain entities to the top-level! Hand attachment handling is undocumented.**
+
+Example usage:
+```
+alyxlib_set_hand_attachment hlvr_weapon_energygun primary
+alyxlib_set_hand_attachment hand_use_controller
+```
+
+## alyxlib_remove_hand_attachment
+
+Syntax: `alyxlib_set_hand_attachment classname [hand]`
+
+Removes the first entity found with the given class name from the hand if it's attached. This can be any entity in the map whether it is currently attached to the hand or not.
+
+If no hand is given, the primary hand is used as default.
+
+**This might cause crashes if you remove entities which are required to be attached or in particular orders!**
+
+Example usage:
+```
+alyxlib_remove_hand_attachment hlvr_flashlight_attachment secondary
+alyxlib_remove_hand_attachment hlvr_weapon_energygun primary
+```
+
+## alyxlib_add_hand_attachment
+
+Syntax: `alyxlib_set_hand_attachment classname [hand]`
+
+Adds the first entity found with the given class name to the hand as an attachment. This can be any entity in the map whether it is currently attached to the hand or not.
+
+If no hand is given, the primary hand is used as default.
+
+**This might cause crashes when using entities that are not meant to be attached!**
+
+Example usage:
+```
+alyxlib_add_hand_attachment hlvr_flashlight_attachment secondary
+alyxlib_add_hand_attachment hlvr_weapon_energygun primary
 ```
