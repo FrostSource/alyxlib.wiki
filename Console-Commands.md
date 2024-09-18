@@ -99,6 +99,7 @@ These are the same values you would get by doing `ent:GatherCriteria()`
 Syntax: `print_ent_base_criteria pattern`
 
 Prints all base criteria for an entity, if its name, class or model name contain the `pattern` parameter.
+
 Base criteria is any criteria which was not added by the `Storage` library when saving. This helps reduce clutter when checking for a specific criteria value.
 
 ## healme
