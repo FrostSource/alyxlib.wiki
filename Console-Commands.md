@@ -7,6 +7,8 @@ AlyxLib comes with custom console commands which can help development debugging.
 * Parameters wrapped in square brackets are [optional]
 * Parameters with 3 dots mean you can supply as many as you want...
 
+# Default Commands
+
 ## print_all_ents
 
 Syntax: `print_all_ents [propertyPattern...]`
@@ -173,6 +175,8 @@ code player Debug.PrintTable(thisEntity)
 code !player "local e=SpawnEntityFromTableSynchronous('item_hlvr_grenade_frag',{origin=Player:GetOrigin()}) e:EntFire('ArmGrenade')"
 ```
 
+# No-VR Commands
+
 ## novr_player_use_vr_speed
 
 Syntax: `novr_player_use_vr_speed on_off`
@@ -188,31 +192,7 @@ novr_player_use_vr_speed 0
 novr_player_use_vr_speed
 ```
 
-## alyxlib_start_print_controller_button_presses
-
-Syntax: `alyxlib_start_print_controller_button_presses`
-
-When activated the console will start printing when a button is pressed or released to aid in discovering which action is mapped to which button.
-
-## alyxlib_stop_print_controller_button_presses
-
-Syntax: `alyxlib_stop_print_controller_button_presses`
-
-Stops the console from printing button presses/releases after `alyxlib_start_print_controller_button_presses` has been activated.
-
-## alyxlib_start_print_controller_analog_positions
-
-Syntax: `alyxlib_start_print_controller_analog_positions`
-
-When activated the console will start printing the position values of controller analog inputs.
-
-This can cause "console spam" for analog inputs which change a lot such as movement.
-
-## alyxlib_stop_print_controller_analog_positions
-
-Syntax: `alyxlib_stop_print_controller_analog_positions`
-
-Stops the console from printing analog input values after `alyxlib_start_print_controller_analog_positions` has been activated.
+# VR Commands
 
 ## alyxlib_print_hand_attachments
 
@@ -284,3 +264,31 @@ Example usage:
 alyxlib_add_hand_attachment hlvr_flashlight_attachment secondary
 alyxlib_add_hand_attachment hlvr_weapon_energygun primary
 ```
+
+# VR Controller Commands
+
+## alyxlib_start_print_controller_button_presses
+
+Syntax: `alyxlib_start_print_controller_button_presses`
+
+When activated the console will start printing when a button is pressed or released to aid in discovering which action is mapped to which button.
+
+## alyxlib_stop_print_controller_button_presses
+
+Syntax: `alyxlib_stop_print_controller_button_presses`
+
+Stops the console from printing button presses/releases after `alyxlib_start_print_controller_button_presses` has been activated.
+
+## alyxlib_start_print_controller_analog_positions
+
+Syntax: `alyxlib_start_print_controller_analog_positions`
+
+When activated the console will start printing the position values of controller analog inputs.
+
+This can cause "console spam" for analog inputs which change a lot such as movement.
+
+## alyxlib_stop_print_controller_analog_positions
+
+Syntax: `alyxlib_stop_print_controller_analog_positions`
+
+Stops the console from printing analog input values after `alyxlib_start_print_controller_analog_positions` has been activated.
