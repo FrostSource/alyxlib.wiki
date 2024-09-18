@@ -1,6 +1,11 @@
+AlyxLib comes with custom console commands which can help development debugging. They can be used whether you are in Tools Mode or not.
 
-Parameters wrapped in square brackets are [optional]
-Parameters with 3 dots mean you can supply as many as you want...
+**How to read the syntax:**
+
+* The first word is always the command name, all others are parameters
+* Plain parameters are required, they must be supplied
+* Parameters wrapped in square brackets are [optional]
+* Parameters with 3 dots mean you can supply as many as you want...
 
 ## print_all_ents
 
@@ -166,4 +171,45 @@ Example usage:
 code logic_ print(thisEntity:GetName())
 code player Debug.PrintTable(thisEntity)
 code !player "local e=SpawnEntityFromTableSynchronous('item_hlvr_grenade_frag',{origin=Player:GetOrigin()}) e:EntFire('ArmGrenade')"
+```
+
+## alyxlib_start_print_controller_button_presses
+
+Syntax: `alyxlib_start_print_controller_button_presses`
+
+When activated the console will start printing when a button is pressed or released to aid in discovering which action is mapped to which button.
+
+## alyxlib_stop_print_controller_button_presses
+
+Syntax: `alyxlib_stop_print_controller_button_presses`
+
+Stops the console from printing button presses/releases after `alyxlib_start_print_controller_button_presses` has been activated.
+
+## alyxlib_start_print_controller_analog_positions
+
+Syntax: `alyxlib_start_print_controller_analog_positions`
+
+When activated the console will start printing the position values of controller analog inputs.
+
+This can cause "console spam" for analog inputs which change a lot such as movement.
+
+## alyxlib_stop_print_controller_analog_positions
+
+Syntax: `alyxlib_stop_print_controller_analog_positions`
+
+Stops the console from printing analog input values after `alyxlib_start_print_controller_analog_positions` has been activated.
+
+## novr_player_use_vr_speed
+
+Syntax: `novr_player_use_vr_speed on_off`
+
+**ONLY AVAILABLE WHEN VR IS DISABLED**
+
+Attempts to replicate the default VR movement speed onto the novr player. Currently this can cause crouching to be too slow.
+
+Example usage:
+```
+novr_player_use_vr_speed 1
+novr_player_use_vr_speed 0
+novr_player_use_vr_speed
 ```
