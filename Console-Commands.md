@@ -59,7 +59,7 @@ print_nearby_ents 2000 getname getorigin
 
 Syntax: `print_ents pattern [propertyPattern...]`
 
-Prints any entities if its 'target name', 'class name', or 'model name' contains the `pattern` parameter, along with any supplied property patterns (see [print_all_ents](#print_all_ents) for a description of property patterns).
+Prints any entities whose name, class or model name contain the `pattern` parameter, along with any supplied property patterns (see [print_all_ents](#print_all_ents) for a description of property patterns).
 
 For example, a pattern of "physics" might match all 'prop_physics', 'prop_physics_override' and any entity with "physics" in the name.
 
@@ -71,19 +71,15 @@ print_ents "my model.vmdl" getclass
 
 ## ent_show
 
-Syntax: `ent_show name`
+Syntax: `ent_show pattern`
 
-Shows the position of an entity in the world by drawing a line to it from the player.
-
-`name` must be the exact target name of the entity.
+Shows the position of an entity in the world by drawing a line to it from the player, if its name, class or model name contain the `pattern` parameter.
 
 ## ent_mass
 
-Syntax: `ent_mass name`
+Syntax: `ent_mass pattern`
 
-Prints the mass of the entity to the console.
-
-`name` must be the exact target name of the entity.
+Prints the mass of the entity to the console, if its name, class or model name contain the `pattern` parameter.
 
 ## sphere
 
@@ -93,4 +89,26 @@ Draws a sphere in the game world at given position with a given size.
 
 ## print_ent_criteria
 
-Syntax: `print_ent_criteria 
+Syntax: `print_ent_criteria pattern`
+
+Prints all criteria for an entity, if its name, class or model name contain the `pattern` parameter.
+These are the same values you would get by doing `ent:GatherCriteria()`
+
+## print_ent_base_criteria
+
+Syntax: `print_ent_base_criteria pattern`
+
+Prints all base criteria for an entity, if its name, class or model name contain the `pattern` parameter.
+Base criteria is any criteria which was not added by the `Storage` library when saving. This helps reduce clutter when checking for a specific criteria value.
+
+## healme
+
+Syntax: `healme amount`
+
+Heals the player by the amount given, as an inverse function for `hurtme`.
+
+## ent_find_by_address
+
+Syntax: `ent_find_by_address "table"/address [":"] [address]`
+
+Finds an entity by its "table address" which is the value shown when turning it
