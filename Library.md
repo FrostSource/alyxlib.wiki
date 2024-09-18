@@ -649,7 +649,33 @@ thisEntity:SetCastShadow(false)
 
 ## npc.lua
 
-Extension for NPC entities. Some functions are specific to only one entity class such as `npc_combine_s`, check the individual function descriptions.
+**Extension for NPC entities. Some functions are specific to only one entity class such as `npc_combine_s`, check the individual function descriptions.**
+
+```lua
+-- Create an aiscripted_schedule for the entity
+local newSched = npc:StartSchedule(Schedule.State.Alert, Schedule.Type.RunToGoalEntity, Schedule.Interruptability.DamageOrDeath, false, Player:GetOrigin())
+
+-- Stops a previously created schedule
+npc:StopSchedule(newSched)
+
+-- Set an npc state
+npc:SetState(Schedule.State.Combat)
+
+-- Check if npc has an enemy target
+if npc:HasEnemyTarget() then end
+
+-- Set the relationship of npc with another entity
+npc:SetRelationship(Player, "D_HT")
+
+-- Get if an NPC is a creature, e.g. combine, headcrab, player
+if npc:IsCreature() then end
+
+-- Get if an NPC is a combine creature
+if npc:IsCombine() then end
+
+-- Get if an NPC is a Xen/alien creature
+if npc:IsXen() then end
+```
 
 ## qangle.lua
 
