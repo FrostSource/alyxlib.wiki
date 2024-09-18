@@ -373,18 +373,279 @@ Debug.PrintGraph(6, 0, 1, {
 
 **Allows quick debugging of VR controllers.**
 
+Currently this script only creates new console commands.
+
+See [VR Controller Commands wiki section](https://github.com/FrostSource/alyxlib/wiki/Console-Commands#vr-controller-commands)
+
 ## novr.lua
+
+**Adds functions and console commands to help debugging outside VR mode.**
+
+See [No-VR Commands wiki section](https://github.com/FrostSource/alyxlib/wiki/Console-Commands#no-vr-commands)\
+See [No-VR Debugging wiki page]()
+
+## vr.lua
+
+**Adds console commands to help debugging VR specific features.**
+
+See [VR Commands wiki section](https://github.com/FrostSource/alyxlib/wiki/Console-Commands#vr-commands)
+
+***
+# Entity Mods
+
+Entity modifications are scripts which can be attached to an existing Half-Life Alyx entity to change the way it works.
+
+To attach a script to your entity write the name of it in the property `Misc > Entity Scripts` with the format `entity_mods/script_name`, e.g. `entity_mods/trigger_look_arbitrary`
+
+## trigger_look_arbitrary.lua
+
+Works with: `trigger_look`
+
+**Attaching this script to your trigger_look entity will augment it to allow testing the look from any given class or targetname.**
+
+Because there is no easy way to hijack the actual outputs, this script instead fires the OnUser* outputs. This means it is important to remember to NOT use the OnStartLook, OnEndLook, or OnTrigger outputs, as these are still tied to the player eyes. However this also means you can test from the player eyes AND another entity at the same time.
+
+The following OnUser* outputs are called:
+* OnUser1 - Equivalent to OnStartLook, fired only once when the entity looks at the target.
+* OnUser2 - Equivalent to OnEndLook, fired only once when the entity looks away from the target.
+* OnUser3 - Equivalent to OnTrigger, fired every "Look Time" seconds while looking at the target.
+
+Every OnUser* output gets the target entity that was looked at, passed into !activator. This is generally only useful when you have multiple targets and are using CheckAllTargets.
+
+It is recommended that you untick the "Fire Once" spawnflag because when the player looks at the target it will disable the trigger. Instead you should disable the trigger through other means such as OnUser1.
+
+Several custom keys can be added to your trigger_look to set the behaviour. To add a key click the "+ Add Key" button at the top of the object properties.
+
+![image](https://github.com/user-attachments/assets/87c0b1e2-f33f-47d0-8aab-b8fb301bfc51)
+
+Name               | Type      | Description
+----               | ----      | -----------
+LookFromClass      | (string)  | The classname of the entity to do the look test from. This may be omitted if you are using LookFromName.
+LookFromName       | (string)  | The targetname of the entity to do the look test from. This property takes precedence over LookFromClass. This may be omitted if you are using LookFromClass.
+LookFromAttachment | (string)  | The attachment name on the model to look from. This is both the origin and forward direction. This may be omitted if you are not using an attachment.
+CheckAllTargets    | (integer) | Set to 1 to allow multiple targets with the same name to be checked at once. The first one to be looked at will be passed as the !activator when OnUser* is fired. This may be omitted if you don't want to use it.
+
+You can set the above properties in-game as well as in Hammer. Changes made in-game are persistent with game save/load. Send an input of `RunScriptCode` to your trigger_look with a parameter override as one of the following:
+
+* SetLookFromClass('class_name_here')
+* SetLookFromName('target_name_here')
+* SetLookFromAttachment('attach_name_here')
+* SetCheckAllTargets(true or false)
+
+Examples:
+```
+SetLookFromClass('hlvr_flashlight_attachment')
+SetLookFromName('flashlight')
+SetLookFromAttachment('light_attach')
+SetCheckAllTargets(true)
+```
+
+For in-game debugging purposes you can toggle debug visuals for the current session by calling the function ToggleDebug on any trigger_look with the script attached.
+
+`CallPrivateScriptFunction -> ToggleDebug`
 
 ***
 # Extensions
+
+Extension scripts add functionality to existing classes/tables.
 
 ## entities.lua
 
 **Extensions for the `Entities` class.**
 
+```lua
+-- Get all entities in the map as a list
+local allEnts = Entities:All()
+-- If you are planning to loop through all entities it might be better to use Entities:First and Entities:Next for memory reasons
+
+-- Get a random entity in the map.
+local randomEnt = Entities:Random()
+
+-- Find an entity within the same prefab as another where name fix-up occurs
+local relay = Entities:FindInPrefab(thisEntity, "associated_relay")
+relay:EntFire("Trigger")
+
+-- Also exists as an entity method
+local relay = thisEntity:FindInPrefab("associated_relay")
+
+-- Find all entities in a cone
+local coneEnts = Entities:FindAllInCone(
+    Player:EyePosition(), -- start cone at player
+    Player:EyeAngles():Forward(), -- aim cone from player
+    2048, -- max distance
+    90, -- cone angle [0-180]
+    true -- check entity bounds instead of just origin
+)
+
+-- Find all entities within a bounding box
+local boundEnts = Entities:FindAllInBounds(thisEntity:GetBoundingMins(), thisEntity:GetBoundingMaxs())
+
+-- Find all entities within a box of width, length, height
+local boxEnts = Entities:FindAllInBounds(thisEntity:GetOrigin(), 32, 32, 32)
+
+-- Find all entities within a cube which has the same size on all axis
+local cubeEnts = Entities:FindAllInCube(thisEntity:GetOrigin(), 32)
+
+-- Find the nearest entity to a world position of any type
+local nearestEnt = Entities:FindNearest(thisEntity:GetOrigin(), 512)
+
+-- Find entities using a list of classnames
+local mixedEnts = Entities:FindAllByClassnameList({ "npc_combine_s", "prop_physics", "prop_physics_overload" })
+
+-- Find entities within a radius using a list of classnames
+local mixedEnts = Entities:FindAllByClassnameListWithin({ "npc_combine_s", "prop_physics", "prop_physics_overload" }, Player:GetOrigin(), 512)
+
+-- Find nearest entity to a position using a list of classnames
+local nearestEnt = Entities:FindByClassnameListNearest({ "npc_combine_s", "prop_physics", "prop_physics_overload" }, Player:GetOrigin(), 512)
+
+-- Find all entities which are marked is NPCs
+local npcs = Entities:FindAllNPCs()
+
+-- Find all entities within a radius which have a specific model
+local modelEnts = Entities:FindAllByModelWithin("models/props/beer_bottle_1.vmdl", Player:GetOrigin(), 512)
+
+-- Find the nearest entity to a world position which has a specific model
+local nearestEnt = Entities:FindByModelNearest("models/props/beer_bottle_1.vmdl", Player:GetOrigin(), 512)
+
+-- Find the first entity whose model name contains `namePattern`
+-- This adds wildcard searching for models
+local modelEnt = Entities:FindByModelPattern("bottle_1")
+
+-- Find all entities whose model name contains `namePattern`
+local modelEnts = Entities:FindAllByModelPattern("bottle_1")
+```
+
 ## entity.lua
 
 **Provides base entity extension methods.**
+
+```lua
+-- Get the entities parented to an entity. Including children of children.
+--
+-- This is a memory safe version of GetChildren() which causes a memory leak when called.
+-- If you need to get children often you should use this function instead.
+local children = thisEntity:GetChildrenMemSafe()
+
+-- Get the top level entities parented to an entity. Not children of children.
+--
+-- This function is memory safe.
+local topChildren = thisEntity:GetTopChildren()
+
+-- Send an input to an entity without the need to provide all the parameters
+thisEntity:EntFire("Kill")
+logicCase:EntFire("InValue", 1, 2.5)
+relay:EntFire("Trigger", nil, nil, Player, Player)
+
+-- Find the first child with a given classname
+local glove = Player.RightHand:GetFirstChildWithClassname("hlvr_prop_renderable_glove")
+
+-- Find the first child with a given targetname
+local handle = grenade:GetFirstChildWithName("grenade_handle")
+
+-- Set the entity angles from a QAngle instead of each axis
+local angles = thisEntity:GetAngles()
+thisEntity:SetAngles(thisEntity:GetAngles())
+-- VS
+thisEntity:SetAngles(angles.x, angles.y, angles.z)
+
+-- Set the local (parented) angles from a QAngle instead of each axis
+-- Same as above
+thisEntity:SetLocalQAngle(thisEntity:GetLocalAngles())
+
+-- Set one or more angle axis values
+thisEntity:SetAngle(90) -- pitch only
+thisEntity:SetAngle(nil, nil, 45) -- roll only
+
+-- Reset the local origin and angles
+thisEntity:ResetLocal()
+-- VS
+thisEntity:SetLocalOrigin(Vector())
+thisEntity:SetLocalAngles(0, 0, 0)
+
+-- Get the bounding size of an entity
+local sizeVector = thisEntity:GetSize()
+
+-- Get the biggest bounding axis from x, y, or z
+-- Can be used to figure out the maximum space an entity will take up in all directions as it rotates
+local biggestBound = thisEntity:GetBiggestBounding()
+
+-- Get the radius of the entity bounding box. This is half the size of the sphere
+local radius = thisEntity:GetRadius()
+
+-- Get the volume of the entity bounds in inches cubed
+local volume = thisEntity:GetVolume()
+
+-- Get a list of world positions of each corner (8 corners) of the entity's bounding box
+local corners = thisEntity:GetBoundingCorners()
+-- Can also rotate the corners with the entity's current angle
+local rotatedCorners = thisEntity:GetBoundingCorners(true)
+
+-- Check if entity is within the given worldspace bounds
+if thisEntity:IsWithinBounds(Player:GetBoundingMins(), Player:GetBoundingMaxs()) then end
+
+-- Fire the 'DisablePickup' input
+prop:DisablePickup()
+
+-- Fire the 'EnablePickup' input
+prop:EnablePickup()
+
+-- Delay some code for the entity
+thisEntity:Delay(function()
+    if Player.RightHand.ItemHeld == thisEntity then
+        thisEntity:Kill()
+    end,
+    2 -- two seconds
+)
+
+-- Get all parents in the hierarchy upwards
+-- The entity in the last index will be the same as thisEntity:GetRootMoveParent
+local parents = thisEntity:GetParents()
+
+-- Set if the physics prop can be dropped by the player
+sword:DoNotDrop(true)
+
+-- Get criteria for an entity, instead of creating a table first
+Debug.PrintTable(thisEntity:GetCriteria())
+-- VS
+local criteria = {}
+thisEntity:GatherCriteria(criteria)
+Debug.PrintTable(criteria)
+
+-- Get all entities which are owned by this entity
+local iOwn = thisEntity:GetOwnedEntities()
+
+-- Set the render alpha of an entity and all children
+thisEntity:SetRenderAlphaAll(0)
+
+-- Move an entity to a new position but at the center instead of origin
+thisEntity:SetCenter(Player:EyePosition())
+
+-- Track an entity property to call a function when it changes
+thisEntity:TrackProperty(thisEntity.GetRenderAlpha, function(oldVal, newVal)
+    if newVal <= 0 then
+        thisEntity:Kill()
+    end
+end)
+
+-- Stop tracking a property
+thisEntity:UntrackProperty(thisEntity.GetRenderAlpha)
+
+-- Quickly set up a think function
+-- This is different to Delay in that you can't specify a delay and you can specify a think interval
+thisEntity:QuickThink(function()
+    if thisEntity:GetRenderAlpha() <= 0 then
+        thisEntity:Kill()
+        return
+    end
+    return 0.1
+end)
+
+-- Set whether an entity is rendered
+thisEntity:SetRenderingEnabled(false)
+
+-- Set whether an entity casts shadows
+thisEntity:SetCastShadow(false)
+```
 
 ## npc.lua
 
