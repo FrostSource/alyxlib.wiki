@@ -679,9 +679,54 @@ if npc:IsXen() then end
 
 ## qangle.lua
 
-Provides QAngle class extension methods.
+**Provides QAngle class extension methods.**
+
+```lua
+-- Multiply two QAngles
+local new = qangle1 * qangle2
+
+-- Divide two QAngles
+local new = qangle1 / qangle2
+
+-- Subtract two QAngles
+local new = qangle1 - qangle2
+```
 
 ## string.lua
+
+**Provides string class extension methods.**
+
+```lua
+local str = "one, two, three"
+
+str:startswith("one") -- true
+
+str:endswith("four") -- false
+
+-- Split a string by a separator
+str:split(",") -- returns { "one", " two", " three" }
+
+-- Split a string by whitespace (default)
+string.split("foo    bar") -- returns { "foo", "bar" }
+
+-- Split a string using a custom pattern
+string.splitraw("Hell1o 2wor3ld", "%d") -- returns { "Hell", "o", "wor", "ld" }
+
+-- Truncate a string to a maximum length
+string.truncate("This is too long", 7) -- returns "This..."
+-- Truncate a string to a maximum length with a custom suffix
+string.truncate("This is too long", 7, "") -- returns "This is"
+
+-- Trim a string from the left up to the last occurrence of a character
+str:trimleft(",") -- returns " three"
+-- Trim a string from the right up to the first occurrence of a character
+str:trimright("three") -- returns "one, two, "
+
+-- Capitalize a string
+str:capitalize() -- returns "ONE, TWO, THREE"
+-- Capitalize first letter
+str:capitalize(true) -- returns "One, two, three"
+```
 
 ## template.lua
 
