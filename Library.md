@@ -730,3 +730,75 @@ str:capitalize(true) -- returns "One, two, three"
 
 ## template.lua
 
+**Provides point_template extension methods.**
+
+<h4>ForceSpawnAtCaller</h4>
+Adds a function that exists on all point_template entities to spawn the template at another entity's location, similar to `ForceSpawnAtEntityOrigin` for `env_entity_maker`.
+
+Send the input `CallScriptFunction` to your template with the parameter override `ForceSpawnAtCaller`. The entity that called the input will be the spawn location (the `!caller`).
+![image](https://github.com/user-attachments/assets/aa6eb7a3-b924-4d00-ad2d-2a318414052f)
+
+You may also call it from code
+```lua
+template:ForceSpawnAtCaller({
+    caller = Player -- caller is the entity spawn location
+})
+```
+
+## vector.lua
+
+**Provides Vector class extension methods.**
+
+```lua
+-- Get a perpendicular vector
+local perpendicular = Player:EyeAngles():Forward():Perpendicular()
+
+-- Check if vectors are perpendicular
+Player:GetForwardVector():IsPerpendicularTo(Player:GetRightVector()) -- true
+Player:GetForwardVector():IsPerpendicularTo(Player:GetForwardVector()) -- false
+
+-- Check if vectors are parallel
+Player:GetForwardVector():IsParallelTo(Player:GetRightVector()) -- false
+Player:GetForwardVector():IsParallelTo(Player:GetForwardVector()) -- true
+
+-- Slerp (spherical linear interpolate) one vector to another
+-- This makes the entity look in the same direction as the player smoothly
+local fromDir = thisEntity:GetForwardVector()
+local toDir = Player:EyeAngles():Forward()
+local newDir = fromDir:Slerp(toDir, 0.1)
+thisEntity:SetForwardVector(newDir)
+
+-- Translate a vector within any local space (instead of world space)
+local pos = thisEntity:TransformPointEntityToWorld(Vector(32, 0, 0))
+-- Is the same as
+local pos = thisEntity:GetOrigin():TranslateLocal(
+    Vector(32, 0, 0),
+    thisEntity:GetForwardVector(),
+    thisEntity:GetRightVector(),
+    thisEntity:GetUpVector()
+)
+
+-- Get the smallest angle difference in degrees between two vectors
+Vector(1, 0, 0):AngleDiff(Vector(0, 1, 0)) -- returns 90
+
+-- Get the smallest signed angle difference in degrees between two vectors
+Vector(1, 0, 0):AngleDiff(Vector(0, 1, 0)) -- returns 90
+Vector(1, 0, 0):AngleDiff(Vector(0, -1, 0)) -- returns -90
+
+-- Unpack a vector into 3 returns
+local x, y, z = Vector(1, 2, 3):Unpack()
+
+-- Get the squared length of a vector
+Vector(10, 10, 10):LengthSquared() -- returns 300
+
+-- Check if two vectors are essentially the same
+Player:GetOrigin():IsSimilarTo(Player:GetOrigin() + Vector(0.000001)) -- true
+-- Check vector similarity with relaxed tolerance
+Player:GetOrigin():IsSimilarTo(Player:GetOrigin() + Vector(2.0), 2.0) -- true
+Player:GetOrigin():IsSimilarTo(Player:GetOrigin() + Vector(2.1), 2.0) -- false
+
+-- Clone a vector
+local original = Vector(1, 2, 3)
+local clone = original:Clone()
+clone.x = 0 -- original.x is still 1
+```
