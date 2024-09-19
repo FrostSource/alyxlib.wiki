@@ -802,3 +802,48 @@ local original = Vector(1, 2, 3)
 local clone = original:Clone()
 clone.x = 0 -- original.x is still 1
 ```
+
+# Helpers
+
+Scripts to streamline common tasks.
+
+## animation.lua
+
+**Provides functionality for animating getter/setter entity methods using curves.**
+
+<h4>Animating a simple entity property</h4>
+```lua
+-- Animate the origin of an entity to the player hand over 1 second
+-- The target value does not update after creating the animation
+thisEntity:Animate(thisEntity.GetOrigin, thisEntity.SetOrigin, Player.RightHand:GetOrigin(), Animation.Curves.easeOut, 1)
+```
+
+<h4>Using anonymous getter/setter to animate arbitrary variable</h4>
+```lua
+-- This is the value we want to animate
+local animatedValue = 0
+
+-- This starts the animation immediately
+Animation:Animate(thisEntity,
+-- Anonymous getter
+function (_)
+    return animatedValue
+end,
+-- Anonymous setter
+function (_, val)
+    animatedValue = val
+    -- do something with value each time it's updated...
+    thisEntity:SetRenderAlpha(animatedValue)
+end,
+-- Animate to a value of 255
+255,
+-- Elastic animation
+Animation.Curves.elasticIn,
+-- 10 seconds total animation time
+10,
+-- Callback when animation finishes
+function()
+    print("Animation finished")
+end
+)
+```
