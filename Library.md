@@ -847,3 +847,176 @@ function()
 end
 )
 ```
+
+## easyconvars.lua
+
+**Allows for quick creation of convars which support persistence saving, checking GlobalSys for default values, and callbacks on value change.**
+
+EasyConvars are useful when you need a convar that performs actions when the value is changed or needs to be persistent with game saves.
+
+Use EasyConvars instead of Convars if you need one of the following:
+
+* Update function on convar value change
+* Initializer function to set a default value when the player loads
+* Allow user value to be defined in the Steam launch parameters
+* Persistent value through game loads
+* Toggle commands, e.g. `god`, `noclip`
+
+EasyConvars uses the same naming convention as Convars to make it easy to transition your code over. Extra parameters are added at the end of the function signature.
+```lua
+EasyConvars:RegisterConvar("example_enemy_dmg", "Sets the enemy damage", 15.5,
+
+-- Update function
+function (newVal, oldVal)
+    -- Enforce a specific type
+    newVal = tonumber(newVal)
+
+    if newVal == nil then
+        -- Tell the user something went wrong
+        EasyConvars:Warn("Must be valid number!")
+        -- Keep the old value
+        return oldVal
+    end
+
+    -- We don't need to return a value because we know the string is a valid number
+end)
+
+-- We can get/set the value in the same way as regular convars
+
+EasyConvars:GetStr("example_enemy_dmg") -- Returns "15.5"
+EasyConvars:GetBool("example_enemy_dmg") -- Returns true
+EasyConvars:GetInt("example_enemy_dmg") -- Returns 15
+EasyConvars:GetFloat("example_enemy_dmg") -- Returns 15.5
+
+EasyConvars:SetInt("example_enemy_dmg", 10)
+```
+
+It's important to remember to always use the `EasyConvars` class when getting/setting or interacting with the convar in any way. You cannot use `Convars` to interact with the value because internally it is a command. Using the `EasyConvars:Set*` functions will also trigger the update callback if you defined one.
+
+Setting convar persistence is done right after defining the convar.
+```lua
+EasyConvars:RegisterConvar("example_enemy_dmg", ...)
+
+EasyConvars:SetPersistent("example_enemy_dmg", true)
+```
+
+Loading is done immediately after the player entity has fully activated. Any update callback will be triggered when loading.
+
+Convars may have an initializer function instead of a default value when you need the value decided and runtime. Initializers get called immediately after the player entity has fully activated **if**:
+
+* The convar does not have a saved persistent value (only occurs on game load)
+* The player has not defined a default value in launch parameters or a CFG file
+
+```lua
+EasyConvars:RegisterConvar("example_enemy_dmg",
+
+-- Function as default value assigns initializer
+function ()
+    -- Initialize based on skill level
+    return DefaultTable({
+        [0] = 5,
+        [1] = 10,
+        [2] = 15,
+        [3] = 20,
+    }, 5) [Convars:GetInt("skill")]
+end,
+
+-- Help string and flags
+"Sets the enemy damage", 0,
+
+-- Update function same has previous example
+...)
+```
+
+By default the convar type will display its current value and help string when the player triggers it without any arguments
+```
+] example_enemy_dmg
+example_enemy_dmg = 15.5
+Sets the enemy damage
+```
+You can modify this output or remove it completely by defining a `displayFunc` callback.
+
+```lua
+EasyConvars:RegisterConvar("example_enemy_dmg", 15.5, "Enemy damage", 0,
+
+-- Update function
+function (newVal, oldVal)
+    -- Enforce a specific type
+    newVal = tonumber(newVal)
+
+    if newVal == nil then
+        -- Tell the user something went wrong
+        EasyConvars:Warn("Must be valid number!")
+        -- Keep the old value
+        return oldVal
+    end
+
+    -- We don't need to return a value because we know the string is a valid number
+end,
+
+-- Custom display callback
+-- reg is the internal data table for the convar
+function (reg)
+    EasyConvars:Msg(reg.name .. " is now " .. tostring(reg.value))
+    EasyConvars:Msg("Help: " .. reg.desc)
+end)
+```
+
+Toggle convars work almost exactly the same as regular convars, but instead of displaying a value and help message when called without arguments they will toggle the boolean representation of their value.
+
+You can define an initializer and display override in the same way as regular convars.
+
+```lua
+EasyConvars:RegisterToggle("example_debug_resin", "0", "Find the nearest resin", 0,
+
+-- Update callback
+function (newVal, oldVal)
+    newVal = truthy(newVal)
+
+    local player = Entities:GetLocalPlayer()
+
+    if not player then
+        -- Tell the user something went wrong
+        EasyConvars:Msg("Player doesn't exist!")
+        -- Keep the old value
+        return oldVal
+    end
+
+    if newVal then
+        -- Start drawing a line
+        player:SetThink(function ()
+            local resin = Entities:FindByClassnameNearest("item_hlvr_crafting_currency_small", player:GetOrigin(), 1000)
+            if resin then
+                DebugDrawLine(player:GetOrigin(), resin:GetOrigin(), 255,255,255, true, 0.1)
+            end
+
+            return 0.1
+        end, "example_debug_resin", 0)
+    else
+        -- Stop the line drawing
+        player:StopThink("example_debug_resin")
+    end
+
+    -- We don't need to return a value unless we want to force something, it's already handled
+end)
+```
+
+`EasyConvars:RegisterCommand` works the same way as `Convars:RegisterCommand` and does not have a value or display.
+
+```lua
+EasyConvars:RegisterCommand("example_set_npc_health", function (health)
+    health = tonumber(health)
+
+    if health == nil then
+        -- Tell the user something went wrong
+        EasyConvars:Warn("Must be valid number!")
+
+        return
+    end
+
+    for _, npc in ipairs(Entities:FindAllNPCs()) do
+        EasyConvars:Msg("Setting "..npc:GetName().." health to "..health)
+        npc:SetHealth(health)
+    end
+end, "Set NPC health", 0)
+```
