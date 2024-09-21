@@ -1020,3 +1020,37 @@ EasyConvars:RegisterCommand("example_set_npc_health", function (health)
     end
 end, "Set NPC health", 0)
 ```
+
+# Math
+
+## common.lua
+
+Extends the math library with useful functions.
+
+```lua
+-- Get the sign of a number
+math.sign(-5) -- returns -1
+
+-- Truncate to the specified number of decimal places
+math.trunc(5.534) -- returns 5
+math.trunc(5.534, 2) -- returns 5.53
+
+-- Round to the nearest integer
+math.round(5.534) -- returns 6
+math.round(5.3) -- returns 5
+
+-- Check if two numbers are close to each other using a relative/absolute tolerance
+math.isclose(5, 5.0001) -- true, within default 0.01% difference
+math.isclose(5, 5.0001, 1e-5) -- false, outside 0.001% difference
+math.isclose(5, 6, 0.2) -- true, within 20% difference
+math.isclose(5, 4, nil, 1) -- true, within 1 fixed difference
+math.isclose(5, 4, nil, 0.9) -- false, outside 0.9 fixed difference
+
+-- Check if a number has a fractional part
+math.has_frac(5.5) -- true
+math.has_frac(5) -- false
+
+-- Get the fractional part of a number
+math.get_frac(5.5) -- returns 0.5
+math.get_frac(5) -- returns 0
+```
