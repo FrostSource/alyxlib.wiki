@@ -1054,3 +1054,49 @@ math.has_frac(5) -- false
 math.get_frac(5.5) -- returns 0.5
 math.get_frac(5) -- returns 0
 ```
+
+## weighted_random.lua
+
+Weighted random allows you to assign chances to tables keys.
+
+```lua
+-- Create a weighted table
+local wr = WeightedRandom({
+    -- Weights can be any number, with larger ones increasing an item's chance relative to others
+    { weight = 1, name = "Common" },
+    { weight = 0.75, name = "Semi-common" },
+    { weight = 0.5, name = "Uncommon" },
+    { weight = 0.25, name = "Rare" },
+    { weight = 0.1, name = "Extremely rare" },
+})
+
+-- Print a random item 20 times to see the weights in action
+for i = 1, 20 do
+    print(wr:Random().name)
+end
+```
+
+Example of output from above:
+
+```
+Common
+Rare
+Common
+Semi-common
+Semi-common
+Common
+Common
+Uncommon
+Semi-common
+Common
+Rare
+Uncommon
+Rare
+Uncommon
+Common
+Common
+Semi-common
+Uncommon
+Common
+Uncommon
+```
