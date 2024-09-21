@@ -732,7 +732,8 @@ str:capitalize(true) -- returns "One, two, three"
 
 **Provides point_template extension methods.**
 
-<h4>ForceSpawnAtCaller</h4>
+<span style="font-size:1.5em">ForceSpawnAtCaller</span>
+
 Adds a function that exists on all point_template entities to spawn the template at another entity's location, similar to `ForceSpawnAtEntityOrigin` for `env_entity_maker`.
 
 Send the input `CallScriptFunction` to your template with the parameter override `ForceSpawnAtCaller`. The entity that called the input will be the spawn location (the `!caller`).
@@ -812,6 +813,7 @@ Scripts to streamline common tasks.
 **Provides functionality for animating getter/setter entity methods using curves.**
 
 <h4>Animating a simple entity property</h4>
+
 ```lua
 -- Animate the origin of an entity to the player hand over 1 second
 -- The target value does not update after creating the animation
@@ -819,6 +821,7 @@ thisEntity:Animate(thisEntity.GetOrigin, thisEntity.SetOrigin, Player.RightHand:
 ```
 
 <h4>Using anonymous getter/setter to animate arbitrary variable</h4>
+
 ```lua
 -- This is the value we want to animate
 local animatedValue = 0
@@ -1100,3 +1103,16 @@ Uncommon
 Common
 Uncommon
 ```
+
+# Panorama
+
+## core.lua
+
+See the ~~[Panorama wiki page](https://github.com/FrostSource/alyxlib/wiki/Panorama-Core)~~ for full details
+
+# Player [:top:](#start-of-content)
+
+## core.lua
+
+Extends the player entity class in Half-Life: Alyx, providing a simplified way to access and manipulate player-related entities, making it easier to write player-related code.
+
