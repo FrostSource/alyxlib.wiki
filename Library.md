@@ -1,8 +1,10 @@
+<!-- [:top:](#start-of-content) -->
+
 # Controls
 
 ## gesture.lua
 
-**Provides a system for tracking simple hand poses and gestures.**
+> Provides a system for tracking simple hand poses and gestures.
 
 Gestures are added with a unique name and a [0-1] curl range for each finger, or nil if the finger shouldn't be taken into consideration.
 
@@ -41,7 +43,7 @@ end
 
 ## haptics.lua
 
-**Haptic sequences allow for more complex vibrations than the one-shot pulses that the base API provides.**
+> Haptic sequences allow for more complex vibrations than the one-shot pulses that the base API provides.
 
 A HapticSequence is created with a total duration, vibration strength, and pulse interval. The following sequence lasts for 1 second and vibrates at half strength every 10th of a second. This will pulse 10 times in total.
 
@@ -57,7 +59,7 @@ hapticSeq:Fire()
 
 ## input.lua
 
-**Simplifies the tracking of button presses/releases**
+> Simplifies the tracking of button presses/releases
 
 By default the input system is turned off to minimize the amount of processing done for addons which don't use it.
 If your script is a `mod/init` script you can simply start the system by setting its `AutoStart` property before the player spawns.
@@ -143,9 +145,9 @@ if Player.PrimaryHand:ButtonTime(3) >= 5 then end
 
 ## color.lua
 
-**Easy modification of colors between RGB and HSL systems**
-
-**This class registers with `Storage` for easy saving/loading**
+> Easy modification of colors between RGB and HSL systems
+>
+> This class registers with `Storage` for easy saving/loading
 
 ```lua
 -- Create a red color with full alpha
@@ -180,9 +182,9 @@ end
 
 ## inventory.lua
 
-**An inventory is a table where each key has an integer value assigned to it. When a value hits 0 the key is removed from the table.**
-
-**This class registers with `Storage` for easy saving/loading**
+> An inventory is a table where each key has an integer value assigned to it. When a value hits 0 the key is removed from the table.
+>
+> This class registers with `Storage` for easy saving/loading
 
 ```lua
 -- The inventory table may use any type that Lua allows as a key, including other tables, but the value part MUST be a number type
@@ -223,9 +225,9 @@ inv = Storage:LoadInventory('inv')
 
 ## queue.lua
 
-**A queue is a data structure where items are added at one end and removed from the other, so the first item added is the first one taken out.**
-
-**This class registers with `Storage` for easy saving/loading**
+> A queue is a data structure where items are added at one end and removed from the other, so the first item added is the first one taken out.
+>
+> This class registers with `Storage` for easy saving/loading
 
 ```lua
 -- Create a queue with 3 initial values.
@@ -264,9 +266,9 @@ queue = Storage:LoadQueue('queue')
 
 ## stack.lua
 
-**A stack is a data structure where elements are added to the top and removed from the top, with the most recently added item being the first to be removed.**
-
-**This class registers with `Storage` for easy saving/loading**
+> A stack is a data structure where elements are added to the top and removed from the top, with the most recently added item being the first to be removed.
+>
+> This class registers with `Storage` for easy saving/loading
 
 ```lua
 -- Create a stack with 3 initial values.
@@ -308,7 +310,7 @@ stack = Storage:LoadStack('stack')
 
 ## common.lua
 
-**Common debug utility functions to make testing easier**
+> Common debug utility functions to make testing easier
 
 ```lua
 -- Print a list of entities and any properties desired, including their parent relationships
@@ -371,7 +373,7 @@ Debug.PrintGraph(6, 0, 1, {
 
 ## controller.lua
 
-**Allows quick debugging of VR controllers.**
+> Allows quick debugging of VR controllers.
 
 Currently this script only creates new console commands.
 
@@ -379,14 +381,14 @@ See [VR Controller Commands wiki section](https://github.com/FrostSource/alyxlib
 
 ## novr.lua
 
-**Adds functions and console commands to help debugging outside VR mode.**
+> Adds functions and console commands to help debugging outside VR mode.
 
 See [No-VR Commands wiki section](https://github.com/FrostSource/alyxlib/wiki/Console-Commands#no-vr-commands)\
 See [No-VR Debugging wiki page]()
 
 ## vr.lua
 
-**Adds console commands to help debugging VR specific features.**
+> Adds console commands to help debugging VR specific features.
 
 See [VR Commands wiki section](https://github.com/FrostSource/alyxlib/wiki/Console-Commands#vr-commands)
 
@@ -401,7 +403,7 @@ To attach a script to your entity write the name of it in the property `Misc > E
 
 Works with: `trigger_look`
 
-**Attaching this script to your trigger_look entity will augment it to allow testing the look from any given class or targetname.**
+> Attaching this script to your trigger_look entity will augment it to allow testing the look from any given class or targetname.
 
 Because there is no easy way to hijack the actual outputs, this script instead fires the OnUser* outputs. This means it is important to remember to NOT use the OnStartLook, OnEndLook, or OnTrigger outputs, as these are still tied to the player eyes. However this also means you can test from the player eyes AND another entity at the same time.
 
@@ -451,7 +453,7 @@ Extension scripts add functionality to existing classes/tables.
 
 ## entities.lua
 
-**Extensions for the `Entities` class.**
+> Extensions for the `Entities` class.
 
 ```lua
 -- Get all entities in the map as a list
@@ -517,7 +519,7 @@ local modelEnts = Entities:FindAllByModelPattern("bottle_1")
 
 ## entity.lua
 
-**Provides base entity extension methods.**
+> Provides base entity extension methods.
 
 ```lua
 -- Get the entities parented to an entity. Including children of children.
@@ -649,7 +651,7 @@ thisEntity:SetCastShadow(false)
 
 ## npc.lua
 
-**Extension for NPC entities. Some functions are specific to only one entity class such as `npc_combine_s`, check the individual function descriptions.**
+> Extension for NPC entities. Some functions are specific to only one entity class such as `npc_combine_s`, check the individual function descriptions.
 
 ```lua
 -- Create an aiscripted_schedule for the entity
@@ -679,7 +681,7 @@ if npc:IsXen() then end
 
 ## qangle.lua
 
-**Provides QAngle class extension methods.**
+> Provides QAngle class extension methods.
 
 ```lua
 -- Multiply two QAngles
@@ -694,7 +696,7 @@ local new = qangle1 - qangle2
 
 ## string.lua
 
-**Provides string class extension methods.**
+> Provides string class extension methods.
 
 ```lua
 local str = "one, two, three"
@@ -730,7 +732,7 @@ str:capitalize(true) -- returns "One, two, three"
 
 ## template.lua
 
-**Provides point_template extension methods.**
+> Provides point_template extension methods.
 
 <span style="font-size:1.5em">ForceSpawnAtCaller</span>
 
@@ -748,7 +750,7 @@ template:ForceSpawnAtCaller({
 
 ## vector.lua
 
-**Provides Vector class extension methods.**
+> Provides Vector class extension methods.
 
 ```lua
 -- Get a perpendicular vector
@@ -810,9 +812,9 @@ Scripts to streamline common tasks.
 
 ## animation.lua
 
-**Provides functionality for animating getter/setter entity methods using curves.**
+> Provides functionality for animating getter/setter entity methods using curves.
 
-<h4>Animating a simple entity property</h4>
+> Animating a simple entity property
 
 ```lua
 -- Animate the origin of an entity to the player hand over 1 second
@@ -820,7 +822,7 @@ Scripts to streamline common tasks.
 thisEntity:Animate(thisEntity.GetOrigin, thisEntity.SetOrigin, Player.RightHand:GetOrigin(), Animation.Curves.easeOut, 1)
 ```
 
-<h4>Using anonymous getter/setter to animate arbitrary variable</h4>
+> Using anonymous getter/setter to animate arbitrary variable
 
 ```lua
 -- This is the value we want to animate
@@ -853,7 +855,7 @@ end
 
 ## easyconvars.lua
 
-**Allows for quick creation of convars which support persistence saving, checking GlobalSys for default values, and callbacks on value change.**
+> Allows for quick creation of convars which support persistence saving, checking GlobalSys for default values, and callbacks on value change.
 
 EasyConvars are useful when you need a convar that performs actions when the value is changed or needs to be persistent with game saves.
 
@@ -1110,7 +1112,7 @@ Uncommon
 
 See the ~~[Panorama wiki page](https://github.com/FrostSource/alyxlib/wiki/Panorama-Core)~~ for full details
 
-# Player [:top:](#start-of-content)
+# Player
 
 ## core.lua
 
