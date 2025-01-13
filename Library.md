@@ -61,8 +61,8 @@ hapticSeq:Fire()
 
 > Simplifies the tracking of button presses/releases
 
-By default the input system is turned off to minimize the amount of processing done for addons which don't use it.
-If your script is a `mod/init` script you can simply start the system by setting its `AutoStart` property before the player spawns.
+By default the input system is set to turn on by default.
+If you want to turn this off and your script is a `mod/init` script you can simply set the `AutoStart` property before the player spawns.
 
 ```lua
 Input.AutoStart = false
@@ -78,24 +78,8 @@ Input:Start()
 Input:Stop()
 ```
 
-The system will only listen to the digital actions you tell it to track, which can be done in a variety of ways.
-You may track/untrack actions at any point but it must be done *at least* before you listen to or test the action.
-
-```lua
--- Track a single button
-Input:TrackButton(DIGITAL_INPUT_FIRE)
-
--- Track multiple buttons at once by passing a table list
-Input:TrackButtons({DIGITAL_INPUT_FIRE, DIGITAL_INPUT_ARM_GRENADE})
-
--- All buttons can be tracked, but this can come with a performance cost in complex addons
-Input:TrackAllButtons()
-
--- The inverse for untracking
-Input:StopTrackingButton(DIGITAL_INPUT_FIRE)
-Input:StopTrackingButtons({DIGITAL_INPUT_FIRE, DIGITAL_INPUT_ARM_GRENADE})
-Input:StopTrackingAllButtons()
-```
+> [!NOTE]
+> As of version v3.0.0 you no longer need to track buttons in order to listen to them.
 
 Common usage is to register a callback function which will fire whenever the conditions are met.
 
@@ -125,21 +109,16 @@ end)
 -- You can also give any context value which will be sent as the first argument to the callback function
 
 ---@param params INPUT_PRESS_CALLBACK
-function thisEntity:Callback(self, params)
+function thisEntity:Callback(params)
     print(self:GetName() .. " pressed button " .. Input:GetButtonDescription(params.button))
 end
 
 Input:ListenToButton("press", INPUT_HAND_BOTH, DIGITAL_INPUT_ARM_GRENADE, 1, thisEntity.Callback, thisEntity)
 ```
 
-Other general use functions exist for checking presses and are extended to the hand class for ease of use:
-
-```lua
-if Player.PrimaryHand:Pressed(3) then end
-if Player.PrimaryHand:Released(3) then end
-if Player.PrimaryHand:Button(3) then end
-if Player.PrimaryHand:ButtonTime(3) >= 5 then end
-```
+> [!IMPORTANT]
+> General button request functions were removed in v3.0.0
+> These might return in a future update.
 
 # Data
 
