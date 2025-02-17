@@ -9,6 +9,36 @@ AlyxLib comes with custom console commands which can help development debugging.
 
 # Common Commands
 
+## alyxlib_info
+
+Syntax: `alyxlib_info`
+
+Prints AlyxLib version information and number of addons registered with AlyxLib (as of v1.3.0) vs unregistered.
+
+NOTE: "Init Addons" field may always be 0 if Scalable Init Support has priority.
+
+## alyxlib_addons
+
+Syntax: `alyxlib_addons`
+
+Prints a list of addons registered with AlyxLib (as of v1.3.0) and information about them.
+
+## alyxlib_diagnose
+
+Syntax: `alyxlib_diagnose [addon]`
+
+Prints information about AlyxLib and the way the use is playing (e.g. Single handed, which map, is VR enabled) which the user can then send to the developer along with their description of the issue to aid in developer debugging.
+
+If an addon is supplied and the addon has registered a diagnose function, it will be used to diagnose specific addon issues and hopefully provide more information for the user or suggest fixes to the user.
+
+Example usage:
+```
+alyxlib_diagnose
+alyxlib_diagnose resin
+alyxlib_diagnose Resin Watch
+alyxlib_diagnose body holster
+```
+
 ## alyxlib_commands
 
 Syntax: `alyxlib_commands`
@@ -123,6 +153,18 @@ Syntax: `healme amount`
 
 Heals the player by the amount given, as an inverse function for `hurtme`.
 
+## goto_transition
+
+Teleports the player inside the furthest trigger_changelevel or the next one found for subsequent calls.
+
+This can cause missing hands if player is forced away from transition immediately after, such as if used during the opening train ride in a2_quarantine_entrance due to the triggers surrounding the train forcing the player back in the train.
+
+## force_nearest_transition
+
+Fires the `ChangeLevel` input on the nearest `trigger_changelevel` to the player.
+
+**WARNING: This may crash the game if the nearest changelevel goes to a previous map.**
+
 ## ent_find_by_address
 
 Syntax: `ent_find_by_address "table"/address [":"] [address]`
@@ -154,7 +196,7 @@ Syntax: `code code_string`
 
 Executes arbitrary code in the global scope `_G`.
 
-Double quotes `"` should be replaced with single quotes `'` when using strings. Double quotes are used to group parameters with spaces into a single parameter in the console.
+Double quotes `"` should be replaced with single quotes `'` when using strings. The console uses double quotes to group parameters with spaces into a single parameter.
 
 If you get a parameter overflow message in the console with this command try wrapping the entire code in double quotes, see last example in "Example usage".
 
@@ -168,7 +210,7 @@ code "local e=SpawnEntityFromTableSynchronous('item_hlvr_grenade_frag',{origin=P
 
 ## ent_code
 
-Syntax: `ent_code pattern code_string`
+Syntax: `ent_code target_pattern code_string`
 
 Executes arbitrary code in a specific entity's private script scope.
 
@@ -178,9 +220,9 @@ If you get a parameter overflow message in the console with this command try wra
 
 Example usage:
 ```
-code logic_ print(thisEntity:GetName())
-code player Debug.PrintTable(thisEntity)
-code !player "local e=SpawnEntityFromTableSynchronous('item_hlvr_grenade_frag',{origin=Player:GetOrigin()}) e:EntFire('ArmGrenade')"
+ent_code logic_ print(thisEntity:GetName())
+ent_code player Debug.PrintTable(thisEntity)
+ent_code !player "local e=SpawnEntityFromTableSynchronous('item_hlvr_grenade_frag',{origin=Player:GetOrigin()}) e:EntFire('ArmGrenade')"
 ```
 
 # No-VR Commands
@@ -199,6 +241,23 @@ novr_player_use_vr_speed 1
 novr_player_use_vr_speed 0
 novr_player_use_vr_speed
 ```
+
+## novr_enable_all_debugging
+
+Syntax: `novr_enable_all_debugging`
+
+Enables all standard AlyxLib NoVR debugging commands and bindings.
+
+`buddha 1`
+`impulse 101`
+Binds keyboard V to noclip.
+Enables enhanced entity interactions.
+
+## novr_disable_all_debugging
+
+Syntax: `novr_disable_all_debugging`
+
+Undoes everything applied by `novr_enable_all_debugging` except removing weapons.
 
 # VR Commands
 
